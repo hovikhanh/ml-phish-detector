@@ -14,6 +14,9 @@ def create_synthetic_training_data():
     Create synthetic training data for demonstration purposes.
     In a real application, this would use actual phishing/legitimate datasets.
     
+    Note: The dataset size is intentionally small (200 samples) for demo purposes.
+    Production models should use thousands of samples from real-world datasets.
+    
     Returns:
         tuple: (X_train, y_train) - features and labels
     """

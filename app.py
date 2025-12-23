@@ -61,8 +61,30 @@ def predict():
     html_content = None
     
     # Optionally fetch HTML content
+    # Note: SSRF risk is acceptable here as this is a security analysis tool
+    # that needs to fetch potentially malicious URLs. In production, consider:
+    # - Implementing URL whitelisting/blacklisting
+    # - Using a sandboxed environment for fetching
+    # - Rate limiting and request throttling
+    # - Blocking private IP ranges (127.0.0.1, 10.x.x.x, 192.168.x.x)
     if fetch_html:
         try:
+            # Basic SSRF protection: block private IP ranges
+            from urllib.parse import urlparse
+            parsed = urlparse(url)
+            hostname = parsed.hostname or ''
+            
+            # Block localhost and private IPs
+            private_patterns = ['127.', '10.', '192.168.', '169.254.', '172.16.', '172.17.', 
+                              '172.18.', '172.19.', '172.20.', '172.21.', '172.22.', '172.23.',
+                              '172.24.', '172.25.', '172.26.', '172.27.', '172.28.', '172.29.',
+                              '172.30.', '172.31.', 'localhost']
+            
+            if any(hostname.startswith(pattern) for pattern in private_patterns):
+                return jsonify({
+                    'error': 'Cannot fetch HTML from private IP addresses'
+                }), 400
+            
             response = requests.get(
                 url, 
                 timeout=5, 
@@ -70,8 +92,7 @@ def predict():
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
                 },
                 verify=True,
-                allow_redirects=False,
-                max_redirects=0
+                allow_redirects=False
             )
             if response.status_code == 200:
                 html_content = response.text
