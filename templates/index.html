@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detector - ML Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Phishing Detector</h1>
+            <p class="subtitle">Machine Learning-based URL and Website Analysis</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>Enter a URL to Analyze</h2>
+                <form id="phishing-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="url-input" 
+                            placeholder="https://example.com"
+                            required
+                        >
+                        <button type="submit" id="analyze-btn">
+                            <span class="btn-text">Analyze</span>
+                            <span class="btn-loading" style="display: none;">Analyzing...</span>
+                        </button>
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="fetch-html" checked>
+                            Fetch and analyze HTML content (may take longer)
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+            <div id="results-section" class="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>Analysis Results</h2>
+                        <span class="result-badge" id="result-badge"></span>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="url-display">
+                            <strong>URL:</strong>
+                            <span id="analyzed-url"></span>
+                        </div>
+
+                        <div class="confidence-section">
+                            <div class="confidence-bar-container">
+                                <div class="confidence-label">
+                                    <span>Legitimate</span>
+                                    <span>Phishing</span>
+                                </div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidence-fill"></div>
+                                </div>
+                                <div class="confidence-percentage">
+                                    <span id="confidence-text"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="probabilities">
+                            <div class="prob-item">
+                                <span class="prob-label">Legitimate Probability:</span>
+                                <span class="prob-value" id="legitimate-prob"></span>
+                            </div>
+                            <div class="prob-item">
+                                <span class="prob-label">Phishing Probability:</span>
+                                <span class="prob-value" id="phishing-prob"></span>
+                            </div>
+                        </div>
+
+                        <details class="features-section">
+                            <summary>View Extracted Features</summary>
+                            <div id="features-list" class="features-list"></div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-section" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <h3>⚠️ Error</h3>
+                    <p id="error-message"></p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>About This Demo</h3>
+                <p>
+                    This is a machine learning-based phishing detection system that analyzes URLs and HTML content 
+                    to identify potentially malicious websites. The model examines various features including:
+                </p>
+                <ul>
+                    <li><strong>URL patterns:</strong> length, special characters, suspicious keywords</li>
+                    <li><strong>Domain information:</strong> subdomains, protocol, IP addresses</li>
+                    <li><strong>HTML structure:</strong> forms, input fields, links, scripts</li>
+                </ul>
+                <p class="disclaimer">
+                    <strong>Disclaimer:</strong> This is a demonstration using a simple model with synthetic training data. 
+                    For production use, the model should be trained on real-world phishing datasets.
+                </p>
+            </div>
+        </main>
+
+        <footer>
+            <p>ML Phishing Detector Demo | Built with Flask & Scikit-learn</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
