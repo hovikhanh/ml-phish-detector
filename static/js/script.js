@@ -140,9 +140,14 @@ document.addEventListener('DOMContentLoaded', function() {
             const name = featureNames[key] || key;
             const displayValue = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value;
             
-            featureItem.innerHTML = `
-                <span class="feature-name">${name}:</span> ${displayValue}
-            `;
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'feature-name';
+            nameSpan.textContent = name + ': ';
+            
+            const valueText = document.createTextNode(displayValue);
+            
+            featureItem.appendChild(nameSpan);
+            featureItem.appendChild(valueText);
             
             featuresList.appendChild(featureItem);
         }

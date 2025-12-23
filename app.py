@@ -63,9 +63,16 @@ def predict():
     # Optionally fetch HTML content
     if fetch_html:
         try:
-            response = requests.get(url, timeout=5, headers={
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-            })
+            response = requests.get(
+                url, 
+                timeout=5, 
+                headers={
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                },
+                verify=True,
+                allow_redirects=False,
+                max_redirects=0
+            )
             if response.status_code == 200:
                 html_content = response.text
         except Exception as e:
@@ -100,5 +107,10 @@ if __name__ == '__main__':
         print("Please run 'python train_model.py' to train and save the model first.")
         print("="*80 + "\n")
     
+    # Get configuration from environment variables
+    debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    host = os.environ.get('FLASK_HOST', '127.0.0.1')
+    port = int(os.environ.get('FLASK_PORT', '5000'))
+    
     # Run the Flask app
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=debug_mode, host=host, port=port)

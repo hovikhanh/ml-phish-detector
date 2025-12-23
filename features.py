@@ -64,6 +64,8 @@ class FeatureExtractor:
         features['has_ip'] = 1 if re.search(ip_pattern, domain) else 0
         
         # Check for suspicious keywords
+        # Note: In production, this should be more sophisticated and check for
+        # keywords in context (e.g., in subdomains with typos, not in main domains)
         suspicious_keywords = ['login', 'verify', 'account', 'update', 'secure', 'banking', 'confirm']
         features['has_suspicious_keywords'] = 1 if any(keyword in url.lower() for keyword in suspicious_keywords) else 0
         
