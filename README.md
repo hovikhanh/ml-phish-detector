@@ -82,14 +82,28 @@ Hiệu năng của các mô hình được huấn luyện trên tập dữ liệ
 4. **Output**: Kết quả dự đoán (Phishing ❌ hoặc Legitimate ✅) kèm theo giải thích các đặc trưng quan trọng.
 ---
 
-## 👥 Contributors
-Project được thực hiện bởi nhóm sinh viên trường Đại học Công nghệ Thông tin (UIT) - ĐHQG TP.HCM:
+## 🤝 Collaborators
 
-- Hồ Vỉ Khánh - 22520633
-
-- Bùi Ngọc Khánh Linh - 22520754
-
-- **GVHD: TS. Phan Thế Duy**
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/hovikhanh">
+        <img src="https://avatars.githubusercontent.com/u/85947145?v=4" width="100px;" alt="ViKa_618"/><br />
+        <sub><b>vika</b></sub>
+      </a>
+      <br />
+      <!-- 💻 Project Lead -->
+    </td>
+    <td align="center">
+      <a href="https://github.com/alicestones">
+        <img src="https://avatars.githubusercontent.com/u/115907493?v=4" width="100px;" alt="alicestones"/><br />
+        <sub><b>alicestones</b></sub>
+      </a>
+      <br />
+      <!-- 🧪 Testing & Examples -->
+    </td>
+  </tr>
+</table>
 ---
 
 ## 🔗 References
